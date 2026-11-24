@@ -1,0 +1,12 @@
+{
+  "name": "Misskey",
+  "source": "https://misskey.io/",
+  "docker_image": "misskey/misskey:develop",
+  "version": "develop",
+  "repository": "https://github.com/waskevin/tnas-app-misskey",
+  "architectures": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "submission_status": "not_submitted"
+}

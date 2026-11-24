@@ -1,0 +1,6 @@
+services:
+  misskey:
+    image: misskey/misskey:develop
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
