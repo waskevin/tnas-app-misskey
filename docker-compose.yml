@@ -1,6 +1,49 @@
 services:
   misskey:
-    image: misskey/misskey:develop
+    image: misskey/misskey:2026.11.1
+    restart: unless-stopped
+    ports:
+      - "14563:3000"
+    volumes:
+      - ./files:/misskey/files
+      - ./config/misskey.yml:/misskey/.config/default.yml:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:3000/" ]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - ./redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  db:
+    image: postgres:18-alpine
     restart: unless-stopped
     environment:
-      TZ: Asia/Shanghai
+      POSTGRES_DB: misskey
+      POSTGRES_USER: misskey
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-before-production}
+    volumes:
+      - ./db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "misskey", "-d", "misskey"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+networks:
+  default:
+    name: misskey-network

@@ -5,16 +5,16 @@
 ## 应用信息
 
 - 上游项目：https://misskey.io/
-- Docker 镜像：`misskey/misskey:develop`
+- Docker 镜像：`misskey/misskey:2026.11.1`
 - 架构：linux/amd64、linux/arm64（已通过 Docker Hub 多架构标签核验）
 
 ## 运行示例
 
 ```bash
-docker run -d --name misskey --restart unless-stopped -e TZ=Asia/Shanghai misskey/misskey:develop
+docker compose up -d
 ```
 
-请按上游文档配置持久化目录和端口；仓库不包含密码、令牌或私钥。
+本 Compose 按上游 `compose_example.yml` 结构包含 Misskey、PostgreSQL 18 和 Redis 7，宿主端口 14563 映射到容器 3000。首次部署必须替换 `POSTGRES_PASSWORD` 与 `config/misskey.yml` 中的数据库密码和实例 URL；`files`、`db`、`redis` 均持久化。
 
 ## 状态
 

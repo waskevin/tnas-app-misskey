@@ -1,12 +1,13 @@
 {
   "name": "Misskey",
   "source": "https://misskey.io/",
-  "docker_image": "misskey/misskey:develop",
-  "version": "develop",
+  "docker_image": "misskey/misskey:2026.11.1",
+  "version": "2026.11.1",
   "repository": "https://github.com/waskevin/tnas-app-misskey",
   "architectures": [
     "linux/amd64",
     "linux/arm64"
   ],
+  "description": "Misskey is a federated microblogging platform backed by PostgreSQL and Redis with persistent media files.",
   "submission_status": "not_submitted"
 }
