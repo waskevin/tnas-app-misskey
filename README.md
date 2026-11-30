@@ -1,6 +1,5 @@
 # Misskey for TerraMaster TOS
 
-
 ## 应用信息
 
 - 上游项目：https://misskey.io/
@@ -14,8 +13,6 @@ docker compose up -d
 ```
 
 本 Compose 按上游 `compose_example.yml` 结构包含 Misskey、PostgreSQL 18 和 Redis 7，宿主端口 14563 映射到容器 3000。首次部署必须替换 `POSTGRES_PASSWORD` 与 `config/misskey.yml` 中的数据库密码和实例 URL；`files`、`db`、`redis` 均持久化。
-
-## 状态
 
 ## 应用简介
 
