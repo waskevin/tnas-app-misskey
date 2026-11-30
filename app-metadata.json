@@ -8,6 +8,5 @@
     "linux/amd64",
     "linux/arm64"
   ],
-  "description": "Misskey is a federated microblogging platform backed by PostgreSQL and Redis with persistent media files.",
-  "submission_status": "submitted_pending_review"
+  "description": "Misskey is a federated microblogging platform backed by PostgreSQL and Redis with persistent media files."
 }
